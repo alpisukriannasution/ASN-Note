@@ -1,0 +1,97 @@
+package com.asnstudio.asnnote.room
+
+import androidx.room.TypeConverter
+import org.json.JSONArray
+import org.json.JSONException
+import org.json.JSONObject
+
+object Converters {
+
+    @TypeConverter
+    fun labelsToJson(labels: List<String>) = JSONArray(labels).toString()
+
+    @TypeConverter
+    fun jsonToLabels(json: String) = JSONArray(json).iterable<String>().toList()
+
+
+    @TypeConverter
+    fun jsonToSpans(json: String): List<SpanRepresentation> {
+        val iterable = JSONArray(json).iterable<JSONObject>()
+        return iterable.map { jsonObject ->
+            val bold = jsonObject.getSafeBoolean("bold")
+            val link = jsonObject.getSafeBoolean("link")
+            val italic = jsonObject.getSafeBoolean("italic")
+            val monospace = jsonObject.getSafeBoolean("monospace")
+            val strikethrough = jsonObject.getSafeBoolean("strikethrough")
+            val start = jsonObject.getInt("start")
+            val end = jsonObject.getInt("end")
+            SpanRepresentation(bold, link, italic, monospace, strikethrough, start, end)
+        }
+    }
+
+    @TypeConverter
+    fun spansToJson(list: List<SpanRepresentation>) = spansToJSONArray(list).toString()
+
+
+    @TypeConverter
+    fun jsonToItems(json: String): List<ListItem> {
+        val iterable = JSONArray(json).iterable<JSONObject>()
+        return iterable.map { jsonObject ->
+            val body = jsonObject.getString("body")
+            val checked = jsonObject.getBoolean("checked")
+            ListItem(body, checked)
+        }
+    }
+
+    @TypeConverter
+    fun itemsToJson(list: List<ListItem>) = itemsToJSONArray(list).toString()
+
+
+    fun itemsToJSONArray(list: List<ListItem>): JSONArray {
+        val objects = list.map { item ->
+            val jsonObject = JSONObject()
+            jsonObject.put("body", item.body)
+            jsonObject.put("checked", item.checked)
+        }
+        return JSONArray(objects)
+    }
+
+    fun spansToJSONArray(list: List<SpanRepresentation>): JSONArray {
+        val objects = list.map { representation ->
+            val jsonObject = JSONObject()
+            jsonObject.put("bold", representation.bold)
+            jsonObject.put("link", representation.link)
+            jsonObject.put("italic", representation.italic)
+            jsonObject.put("monospace", representation.monospace)
+            jsonObject.put("strikethrough", representation.strikethrough)
+            jsonObject.put("start", representation.start)
+            jsonObject.put("end", representation.end)
+        }
+        return JSONArray(objects)
+    }
+
+    private fun JSONObject.getSafeBoolean(name: String): Boolean {
+        return try {
+            getBoolean(name)
+        } catch (exception: JSONException) {
+            false
+        }
+    }
+
+
+    private fun <T> JSONArray.iterable() = Iterable {
+        object : Iterator<T> {
+            var index = 0
+
+            override fun next(): T {
+                val element = get(index)
+                index++
+                return element as T
+            }
+
+            override fun hasNext(): Boolean {
+                return index < length()
+            }
+        }
+    }
+}

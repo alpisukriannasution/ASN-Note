@@ -1,0 +1,85 @@
+plugins {
+    id 'com.android.application'
+    id 'kotlin-android'
+    id 'com.google.devtools.ksp'
+}
+
+android {
+    compileSdk = 36
+    namespace 'com.asnstudio.asnnote'
+
+    defaultConfig {
+        applicationId 'com.asnstudio.asnnote'
+        minSdk 26
+        targetSdk 35
+        versionCode 3
+        versionName "1.1.1"
+        resourceConfigurations += ['id', 'en']
+        vectorDrawables.generatedDensities = []
+    }
+
+    applicationVariants.all { variant ->
+        variant.outputs.all {
+            outputFileName = "ASN-Note-v${variant.versionName}-${variant.buildType.name}.apk"
+        }
+    }
+
+    signingConfigs {
+        release {
+            // Isi keystore.properties (lihat README) untuk tanda tangan rilis sendiri.
+            def props = new Properties()
+            def f = rootProject.file('keystore.properties')
+            if (f.exists()) {
+                f.withInputStream { props.load(it) }
+                storeFile file(props['storeFile'])
+                storePassword props['storePassword']
+                keyAlias props['keyAlias']
+                keyPassword props['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            // Tanpa keystore.properties, APK release tetap ditandatangani dengan
+            // kunci debug agar bisa diinstal (hanya untuk pengujian, bukan Play Store).
+            signingConfig rootProject.file('keystore.properties').exists() ?
+                    signingConfigs.release : signingConfigs.debug
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
+    }
+
+    buildFeatures {
+        viewBinding true
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    packagingOptions.resources {
+        excludes += ["DebugProbesKt.bin", "META-INF/**.version", "kotlin/**.kotlin_builtins", "kotlin-tooling-metadata.json"]
+    }
+}
+
+dependencies {
+    final def navVersion = "2.3.5"
+    final def roomVersion = "2.7.0"
+
+    ksp "androidx.room:room-compiler:$roomVersion"
+    implementation "androidx.room:room-ktx:$roomVersion"
+    implementation "androidx.room:room-runtime:$roomVersion"
+
+    implementation "androidx.navigation:navigation-ui-ktx:$navVersion"
+    implementation "androidx.navigation:navigation-fragment-ktx:$navVersion"
+
+    implementation "com.google.android.material:material:1.4.0"
+}

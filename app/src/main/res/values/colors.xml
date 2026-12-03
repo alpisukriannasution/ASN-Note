@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="Default">@color/asn_bg_base</color>
+    <color name="Coral">#2E2325</color>
+    <color name="Orange">#2E271F</color>
+    <color name="Sand">#2C2A1F</color>
+    <color name="Storm">#202833</color>
+    <color name="Fog">#232A30</color>
+    <color name="Sage">#1F2B28</color>
+    <color name="Mint">#232B21</color>
+    <color name="Dusk">#28232E</color>
+    <color name="Flower">#2E2229</color>
+    <color name="Blossom">#2B2625</color>
+    <color name="Clay">#2A2822</color>
+</resources>
