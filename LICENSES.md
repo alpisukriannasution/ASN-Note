@@ -1,59 +1,53 @@
 # Lisensi dan Atribusi
 
-**ASN Note** v1.1.1 (ASN Suite, ASN Studio, pengembang Alpi Sukrian Nasution) adalah karya turunan dan
-didistribusikan di bawah **GNU General Public License v3.0**. Teks lengkapnya ada di berkas [LICENSE](LICENSE).
+Saya mengembangkan **ASN Note** v1.1.1 (ASN Suite, ASN Studio) sebagai *custom build* (karya turunan) dari [Notally](https://github.com/OmGodse/Notally) oleh Om Godse, dan mendistribusikannya di bawah **GNU General Public License v3.0**. Teks lengkap ada di [LICENSE](LICENSE).
 
-## Ringkasan
+## Ringkasan komponen
 
-| Komponen | Pemilik hak cipta | Versi | Lisensi | Dikemas di APK | Kewajiban |
-|---|---|---|---|---|---|
-| Notally (basis kode aplikasi) | Om Godse | rujukan upstream | GPL-3.0 | Ya (kode diturunkan) | Pertahankan GPL-3.0 untuk seluruh karya, sertakan teks lisensi, sediakan kode sumber, pertahankan pemberitahuan hak cipta |
-| Better-Link-Movement-Method (`LinkMovementMethod.kt`) | Saket Narayan | rujukan upstream | Apache-2.0 | Ya (kode diadaptasi) | Sertakan salinan lisensi dan pemberitahuan hak cipta |
-| Manrope (`res/font/manrope_vf.ttf`) | The Manrope Project Authors | 4.505 | SIL OFL 1.1 | Ya | Sertakan hak cipta dan teks lisensi; jangan dijual sendiri; nama font tidak boleh dipakai untuk versi modifikasi |
-| AndroidX: Room, Navigation, AppCompat, Core, Fragment, Lifecycle, RecyclerView, Transition, dan lain-lain | The Android Open Source Project | Room 2.7.0, Navigation 2.3.5; sisanya transitif | Apache-2.0 | Ya | Sertakan salinan lisensi |
-| Material Components for Android | Google (The Android Open Source Project) | 1.4.0 | Apache-2.0 | Ya | Sertakan salinan lisensi |
-| Kotlin standard library dan kotlinx.coroutines (transitif) | JetBrains s.r.o. dan kontributor Kotlin | mengikuti dependency | Apache-2.0 | Ya | Sertakan salinan lisensi |
-| Ikon vektor UI (`pin`, `delete`, `edit`, `export`, `search`, `add`, `check`, `notebook`, dan sejenisnya) | Google (Material Icons) / Pictogrammers (Material Design Icons) | tidak tercatat | Apache-2.0 (lihat catatan) | Ya | Sertakan salinan lisensi |
-| Ikon peluncur, token desain `asn_*`, `AsnSnack`, dan kode/aset baru sejak v1.0 | © Alpi Sukrian Nasution (ASN Studio) | 1.1 | GPL-3.0 | Ya | Pertahankan atribusi dan GPL-3.0 |
-| Aset/komponen bawaan Notally yang lisensinya tidak dinyatakan terpisah (struktur layout, logika Room, dan sejenisnya) | Diwarisi dari proyek Notally (Om Godse dan kontributor) | rujukan upstream | GPL-3.0 (mengikuti proyek asal) | Ya | Pertahankan keterangan warisan ini |
+Semua komponen di bawah ini dikemas di APK.
 
-Alat build (Android Gradle Plugin, Kotlin Gradle Plugin, KSP, Gradle) tidak dikemas di APK sehingga tidak
-menimbulkan kewajiban atribusi pada distribusi aplikasi.
+| Komponen | Pemilik hak cipta | Versi | Lisensi |
+|---|---|---|---|
+| Notally (basis kode aplikasi) | Om Godse dan kontributor | rujukan upstream | GPL-3.0 |
+| Better-Link-Movement-Method (`LinkMovementMethod.kt`, diadaptasi) | Saket Narayan | rujukan upstream | Apache-2.0 |
+| Manrope (`res/font/manrope_vf.ttf`) | The Manrope Project Authors | 4.505 | SIL OFL 1.1 |
+| AndroidX (Room, Navigation, AppCompat, Core, Fragment, Lifecycle, RecyclerView, Transition, dll.) | The Android Open Source Project | Room 2.7.0, Navigation 2.3.5; sisanya transitif | Apache-2.0 |
+| Material Components for Android | Google (The Android Open Source Project) | 1.4.0 | Apache-2.0 |
+| Kotlin standard library dan kotlinx.coroutines (transitif) | JetBrains s.r.o. dan kontributor Kotlin | mengikuti dependency | Apache-2.0 |
+| Ikon vektor UI (`pin`, `delete`, `edit`, `export`, `search`, `add`, `check`, `notebook`, dll.) | Google (Material Icons) / Pictogrammers (Material Design Icons) | tidak tercatat | Apache-2.0 (lihat catatan verifikasi) |
+| Ikon peluncur, token desain `asn_*`, `AsnSnack`, serta kode dan aset baru sejak v1.0 | © 2026 Alpi Sukrian Nasution (ASN Studio) | 1.1 | GPL-3.0 |
+| Aset bawaan Notally tanpa keterangan lisensi terpisah (struktur layout, logika Room, dll.) | Om Godse dan kontributor Notally | rujukan upstream | GPL-3.0 (mengikuti proyek asal) |
 
-PrettyTime tidak lagi dipakai dan telah dihapus dari dependency.
+Alat build (Android Gradle Plugin, Kotlin Gradle Plugin, KSP, Gradle) tidak dikemas di APK dan tidak menimbulkan kewajiban atribusi. PrettyTime tidak lagi dipakai dan telah dihapus dari dependency.
+
+## Kewajiban
+
+- **GPL-3.0** (seluruh karya): pertahankan GPL-3.0, sertakan teks lisensi, sediakan kode sumber, dan pertahankan pemberitahuan hak cipta.
+- **Apache-2.0** (AndroidX, Material Components, Kotlin, Better-Link-Movement-Method, ikon): sertakan salinan lisensi dan pemberitahuan hak cipta.
+- **OFL 1.1** (Manrope): sertakan hak cipta dan teks lisensi; font tidak boleh dijual tersendiri; nama font tidak boleh dipakai untuk versi modifikasi bila ada *Reserved Font Name*.
+
+## Asal dan modifikasi
+
+**Notally** — https://github.com/OmGodse/Notally; © Om Godse; GPL-3.0. Modifikasi yang saya lakukan: penggantian nama package menjadi `com.asnstudio.asnnote`, perubahan tampilan, penyederhanaan ekspor, pencegahan penyimpanan catatan kosong, dan lokalisasi Bahasa Indonesia.
+
+**Karya saya** — © 2026 Alpi Sukrian Nasution (ASN Studio), GPL-3.0: ikon, token desain `asn_*`, `AsnSnack`, ekspor dengan pemilih lokasi penyimpanan, pencegahan catatan kosong, dan navigasi kembali pada pencarian.
+
+**Better-Link-Movement-Method** — https://github.com/saket/Better-Link-Movement-Method; Copyright 2016 Saket Narayan; Apache-2.0.
+
+**Manrope** — Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope); SIL OFL 1.1.
+
+Berkas `LICENSE` adalah teks GPL v3 standar tanpa baris hak cipta; saya menyatakan hak cipta di dokumen ini dan di README.
 
 ## Catatan verifikasi
 
-- Nama pemegang hak cipta Notally dan Better-Link-Movement-Method diambil dari teks proyek sebelumnya dan
-  repositori upstream masing-masing. Baris hak cipta persis (termasuk tahun) sebaiknya dicocokkan ulang dengan
-  repositori upstream sebelum proyek didistribusikan.
-- Berkas ikon vektor tidak memuat header sumber. Identifikasi sebagai Material Icons / Material Design Icons
-  berdasarkan kesamaan path dengan pustaka tersebut. Bila ada ikon komunitas Pictogrammers yang lisensinya berbeda,
-  periksa lisensi Pictogrammers Free License sebelum distribusi.
+- Pemegang hak cipta Notally dan Better-Link-Movement-Method saya ambil dari teks proyek sebelumnya dan repositori upstream. Sebelum distribusi, saya perlu mencocokkan baris hak cipta persisnya (termasuk tahun) dengan upstream.
+- Berkas ikon vektor tidak memuat header sumber; saya mengidentifikasinya sebagai Material Icons / Material Design Icons berdasarkan kesamaan path. Bila ada ikon komunitas Pictogrammers, saya perlu memeriksa Pictogrammers Free License sebelum distribusi.
 
-## Notally
+## Teks lisensi
 
-Sumber: https://github.com/OmGodse/Notally. Hak cipta pada Om Godse. Dilisensikan di bawah GNU GPL v3.0.
-Teks lisensi: berkas [LICENSE](LICENSE). Proyek ini memodifikasi kode tersebut (penggantian nama package menjadi
-`com.asnstudio.asnnote`, perubahan tampilan, penyederhanaan fitur ekspor, pencegahan penyimpanan catatan kosong, dan
-lokalisasi Bahasa Indonesia). Aset atau komponen yang berasal dari Notally dan tidak punya keterangan lisensi tersendiri
-diwarisi dari proyek Notally dan diperlakukan di bawah GPL v3.0 yang sama.
+### SIL Open Font License 1.1 (Manrope)
 
-## Atribusi karya baru
-
-Seluruh aset dan komponen baru hasil pengembangan ASN Note, termasuk perubahan sejak v1.0 (ikon, token desain `asn_*`,
-`AsnSnack`, ekspor dengan pemilih lokasi penyimpanan, pencegahan catatan kosong, navigasi kembali pencarian), adalah
-© 2026 Alpi Sukrian Nasution (ASN Studio), dilisensikan di bawah GPL v3.0.
-
-Catatan: berkas LICENSE adalah teks GPL v3 standar tanpa baris hak cipta; hak cipta dinyatakan di berkas ini dan README.
-
-## Better-Link-Movement-Method
-
-Sumber: https://github.com/saket/Better-Link-Movement-Method. Hak cipta 2016 Saket Narayan.
-Dilisensikan di bawah Apache License 2.0 (teks di bawah).
-
-## Manrope
-
+```text
 Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -147,11 +141,11 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+```
 
-## Apache License 2.0
+### Apache License 2.0
 
-Berlaku untuk AndroidX, Material Components, Kotlin, kotlinx.coroutines, Better-Link-Movement-Method, dan ikon
-Material.
+Berlaku untuk AndroidX, Material Components, Kotlin, kotlinx.coroutines, Better-Link-Movement-Method, dan ikon Material.
 
 ```
 Apache License

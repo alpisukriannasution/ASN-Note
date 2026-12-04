@@ -1,36 +1,33 @@
 # Changelog
 
-Semua perubahan penting pada ASN Note dicatat di sini.
+## [1.1.1] — 2026-12-03
 
-## [1.1.1] - 2026-12-03
+### Diperbaiki
+- Aplikasi langsung tertutup saat dibuka. Penyebab: `ExportHelper` dibuat sebagai properti activity sebelum activity terpasang ke sistem, sehingga `getString()` memicu `NullPointerException`. Kini dibuat secara `lazy` di `MainActivity`, `TakeNote`, dan `MakeList`.
 
-### Perbaikan
-- Aplikasi tidak lagi langsung tertutup/"telah berhenti" saat dibuka. Penyebabnya: `ExportHelper` dibuat sebagai
-  properti di `MainActivity` dan `NoteActivity` sebelum activity terpasang ke sistem, sehingga pemanggilan
-  `getString()` di dalamnya menyebabkan `NullPointerException` saat activity dibuat. Kini dibuat secara `lazy`
-  (hanya saat pertama kali dipakai) di semua activity yang memakainya (`MainActivity`, `TakeNote`, `MakeList`).
-- versionName 1.1.1, versionCode 3; nama APK/artifact CI menjadi `ASN-Note-v1.1.1-<tipe>.apk`.
+### Diubah
+- Versi 1.1.1 (versionCode 3); nama APK dan artifact CI menjadi `ASN-Note-v1.1.1-<tipe>.apk`.
 
-## [1.1] - 2026-12-03
+## [1.1] — 2026-12-03
 
-### Identitas
-- Nama aplikasi menjadi **ASN Note**; pengembang Alpi Sukrian Nasution; perusahaan **ASN Studio**; suite **ASN Suite**.
-- Application ID dan namespace menjadi `com.asnstudio.asnnote` (berganti dari `com.alpisukriannasution.alpisnote`;
-  data v1.0 tidak otomatis terbawa karena ID berbeda).
-- APK hasil build bernama `ASN-Note-v1.1-<tipe>.apk`. versionName 1.1, versionCode 2.
-- Kelas `AlpisNoteDatabase`/`AlpisNoteApplication` diganti menjadi `AsnNoteDatabase`/`AsnNoteApplication`.
+### Diubah
+- Identitas diubah menjadi ASN Note, di bawah ASN Studio dan ASN Suite.
+- Application ID dan namespace `com.alpisukriannasution.alpisnote` → `com.asnstudio.asnnote`; data v1.0 tidak terbawa karena ID berbeda.
+- Kelas `AlpisNoteDatabase` dan `AlpisNoteApplication` menjadi `AsnNoteDatabase` dan `AsnNoteApplication`.
+- Versi 1.1 (versionCode 2).
+- Ekspor disederhanakan: pilihan Bagikan, Lihat berkas, dan Simpan ke perangkat dihapus; setelah memilih format (TXT, JSON, HTML), aplikasi langsung membuka pemilih lokasi penyimpanan.
 
-### Perbaikan
-- Teks "Catatan" di halaman depan kini tebal (bold).
+### Diperbaiki
 - Catatan kosong tidak lagi disimpan; catatan lama yang dikosongkan dihapus.
-- Tombol tambah daftar centang kini berukuran dan berbentuk sama dengan tombol tambah catatan.
-- Ekspor disederhanakan: pilihan Bagikan, Lihat berkas, dan Simpan ke perangkat dihapus. Setelah memilih format
-  (TXT, JSON, HTML), aplikasi langsung membuka pemilih lokasi penyimpanan perangkat.
-- Tombol kembali di halaman pencarian kini kembali ke halaman utama, bukan keluar aplikasi.
-- Dihapus: `FileProvider`, `MenuDialog`, dan string yang tidak terpakai.
+- Tombol kembali di halaman pencarian kembali ke halaman utama, bukan keluar aplikasi.
+- Teks "Catatan" di halaman depan tebal; tombol tambah daftar centang sama ukuran dan bentuknya dengan tombol tambah catatan.
+
+### Dihapus
+- `FileProvider`, `MenuDialog`, dan string yang tidak terpakai.
 
 ### Lisensi
-- Atribusi Notally (Om Godse, GPL v3) dipertahankan; karya baru diatribusikan kepada Alpi Sukrian Nasution.
+- Atribusi Notally (Om Godse, GPL v3) tetap saya pertahankan; karya baru saya atribusikan kepada diri saya sendiri (Alpi Sukrian Nasution).
 
 ## [1.0]
-- Rilis awal turunan dari Notally (Alpi's Note).
+
+Rilis awal sebagai "Alpi's Note", custom build saya dari Notally.
